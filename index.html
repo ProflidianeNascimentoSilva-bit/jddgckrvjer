@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATELIER VOGUE — Alta Costura, Tendências & Cultura</title>
+    
+    <!-- Google Fonts: Playfair Display (Serifa Editorial) & Inter (Sans-serif limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        editorial: {
+                            bg: '#FAF8F5',        // Off-white quente de papel nobre
+                            surface: '#F2EFE9',   // Areia muito suave
+                            ink: '#111111',       // Preto profundo editorial
+                            muted: '#66635E',     // Cinza quente para textos secundários
+                            gold: '#B89B72',      // Dourado suave / Champagne
+                            goldDark: '#967B53',  // Dourado escuro para hover
+                            border: '#E4DFD7',    // Linha divisória sutil
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados complementares ao Tailwind para acabamento de revista */
+        body {
+            background-colo #FAF8F5;
+            color: #111111;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .editorial-underline {
+            position: relative;
+        }
+        .editorial-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -3px;
+            left: 0;
+            background-color: #B89B72;
+            transition: width 0.3s ease;
+        }
+        .editorial-underline:hover::after {
+            width: 100%;
+        }
+
+        /* Animação suave de entrada */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Barra de rolagem discreta */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CEC3;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B89B72;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-editorial-gold/30 selection:text-editorial-ink">
+
+    <!-- ===================================================================== -->
+    <!-- 1. CABEÇALHO FIXO & NAVEGAÇÃO EDITORIAL                               -->
+    <!-- ===================================================================== -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-40 bg-editorial-bg/90 backdrop-blur-md border-b border-editorial-border transition-all duration-300">
+        <!-- Barra superior discreta com data e edição -->
+        <div class="hidden sm:flex justify-between items-center px-6 lg:px-12 py-1.5 border-b border-editorial-border/60 text-[11px] uppercase tracking-[0.2em] text-editorial-muted">
+            <span>Edição Digital Nº 48 • Brasil & Paris</span>
+            <span id="current-date">Dezembro 2026</span>
+            <span>Alta Costura • Cultura • Design</span>
+        </div>
+
+        <!-- Navegação Principal -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Botão Menu Mobile -->
+            <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2.5 -ml-2 text-editorial-ink hover:text-editorial-gold transition-colors rounded-lg">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h10"/>
+                </svg>
+            </button>
+
+            <!-- Logotipo Editorial -->
+            <a href="#" class="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-[0.18em] font-semibold text-editorial-ink uppercase">
+                ATELIER <span class="font-normal italic text-editorial-gold">VOGUE</span>
+            </a>
+
+            <!-- Links Desktop -->
+            <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-[0.18em] font-medium text-editorial-ink">
+                <a href="#tendencias" class="editorial-underline py-1">Tendências</a>
+                <a href="#editorial" class="editorial-underline py-1">Editorial</a>
+                <a href="#lookbook" class="editorial-underline py-1">Lookbook</a>
+                <a href="#sustentabilidade" class="editorial-underline py-1">Sustentabilidade</a>
+                <a href="#newsletter" class="editorial-underline py-1">Newsletter</a>
+            </nav>
+
+            <!-- CTA Direita -->
+            <div class="flex items-center space-x-3">
+                <a href="#newsletter" class="hidden sm:inline-flex items-center px-4 py-2 text-xs uppercase tracking-[0.15em] border border-editorial-ink text-editorial-ink hover:bg-editorial-ink hover:text-editorial-bg transition-colors duration-300 rounded-md">
+                    Assinar
+                </a>
+                <button onclick="openArticleModal(0)" aria-label="Destaque da Edição" class="sm:hidden p-2.5 text-xs uppercase tracking-wider border border-editorial-ink rounded-md">
+                    Capa
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-editorial-bg border-b border-editorial-border px-6 py-6 space-y-4">
+            <nav class="flex flex-col space-y-4 text-sm uppercase tracking-[0.18em] font-medium">
+                <a href="#tendencias" class="mobile-link py-1 border-b border-editorial-border/50">Tendências</a>
+                <a href="#editorial" class="mobile-link py-1 border-b border-editorial-border/50">Editorial</a>
+                <a href="#lookbook" class="mobile-link py-1 border-b border-editorial-border/50">Lookbook Interativo</a>
+                <a href="#sustentabilidade" class="mobile-link py-1 border-b border-editorial-border/50">Sustentabilidade</a>
+                <a href="#newsletter" class="mobile-link py-1 text-editorial-gold font-semibold">Assinar Newsletter</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SEÇÃO HERO DE DESTAQUE (CAPA DA EDIÇÃO)                            -->
+    <!-- ===================================================================== -->
+    <section class="pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            
+            <!-- Coluna de Texto Editorial (Esquerda) -->
+            <div class="lg:col-span-6 space-y-6 sm:space-y-8 animate-fade-up">
+                <div class="inline-flex items-center space-x-3">
+                    <span class="w-8 h-[1px] bg-editorial-gold"></span>
+                    <span class="text-xs uppercase tracking-[0.25em] text-editorial-goldDark font-semibold">Capa da Edição • Outono/Inverno</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] leading-[1.08] tracking-tight text-editorial-ink font-normal">
+                    A Nova Arquitetura do <span class="italic font-normal text-editorial-goldDark">Luxo Silencioso</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-editorial-muted leading-relaxed font-light max-w-xl">
+                    Como a alfaiataria escultural, os tecidos crus de origem rastreável e o retorno ao feito à mão estão redefinindo os códigos da elegância contemporânea nas passarelas de Paris e São Paulo.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                    <button onclick="openArticleModal(0)" class="px-7 py-4 bg-editorial-ink text-editorial-bg text-xs uppercase tracking-[0.2em] font-medium hover:bg-editorial-goldDark transition-colors duration-300 rounded-md shadow-sm cursor-pointer">
+                        Ler Artigo Principal
+                    </button>
+                    <a href="#lookbook" class="px-6 py-4 border border-editorial-border bg-editorial-surface/60 text-editorial-ink text-xs uppercase tracking-[0.2em] font-medium hover:border-editorial-ink transition-colors duration-300 rounded-md">
+                        Explorar Lookbook
+                    </a>
+                </div>
+
+                <!-- Créditos da Capa -->
+                <div class="pt-6 border-t border-editorial-border flex items-center justify-between text-xs text-editorial-muted">
+                    <div>
+                        <span class="uppercase tracking-widest block text-[10px] text-editorial-goldDark">Texto por</span>
+                        <span class="font-medium text-editorial-ink">Helena Vasconcelos</span>
+                    </div>
+                    <div>
+                        <span class="uppercase tracking-widest block text-[10px] text-editorial-goldDark">Direção Criativa</span>
+                        <span class="font-medium text-editorial-ink">Laurent &amp; Estúdio SP</span>
+                    </div>
+                    <div>
+                        <span class="uppercase tracking-widest block text-[10px] text-editorial-goldDark">Leitura</span>
+                        <span class="font-medium text-editorial-ink">6 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Visual Estilizada (Direita) -->
+            <div class="lg:col-span-6 relative">
+                <div class="relative rounded-xl overflow-hidden bg-editorial-surface border border-editorial-border shadow-xl aspect-[4/5] max-h-[660px] w-full group">
+                    <!-- Fotografia Editorial de Alta Costura com Fallback Artístico SVG/Gradiente -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85" 
+                        alt="Editorial de moda minimalista em tons neutros e alfaiataria estruturada"
+                        class="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105"
+                        onerror="this.style.display='none'; document.getElementById('hero-fallback-art').classList.remove('hidden');"
+                    >
+                    
+                    <!-- Fallback SVG Editorial caso a imagem externa falhe -->
+                    <div id="hero-fallback-art" class="hidden w-full h-full bg-gradient-to-br from-[#EAE3D5] via-[#D8CCB8] to-[#B89B72] flex flex-col items-center justify-center p-10 text-center">
+                        <svg class="w-40 h-40 text-editorial-ink/80 mb-6" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M100 20 C125 20, 140 45, 135 75 C130 105, 155 140, 165 180 L35 180 C45 140, 70 105, 65 75 C60 45, 75 20, 100 20 Z" />
+                            <ellipse cx="100" cy="45" rx="45" ry="12" />
+                            <line x1="100" y1="20" x2="100" y2="180" stroke-dasharray="4 4"/>
+                        </svg>
+                        <p class="font-serif italic text-2xl text-editorial-ink">Coleção Cápsula — Silhouette N° 01</p>
+                    </div>
+
+                    <!-- Sobreposição Editorial Sutil -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                    
+                    <!-- Legenda de Revista no canto inferior -->
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end text-white">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.25em] text-editorial-gold mb-1">Dossiê Especial</p>
+                            <p class="font-serif italic text-lg sm:text-xl">“Menos excesso, mais permanência.”</p>
+                        </div>
+                        <span class="text-xs tracking-widest uppercase border border-white/40 px-3 py-1 rounded-full backdrop-blur-sm">
+                            01 / 06
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faixa de Citação Editorial -->
+    <div id="editorial" class="border-y border-editorial-border bg-editorial-surface/70 py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="font-serif italic text-xl sm:text-2xl lg:text-3xl text-editorial-ink leading-relaxed">
+                “A verdadeira sofisticação nunca precisa levantar a voz; ela reside no caimento impecável de um ombro e na memória tátil de um bom tecido.”
+            </p>
+            <span class="block mt-3 text-xs uppercase tracking-[0.25em] text-editorial-muted">— Manifesto Atelier Vogue, 2026</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. GRID DE ARTIGOS & TENDÊNCIAS COM FILTRO POR CATEGORIA              -->
+    <!-- ===================================================================== -->
+    <section id="tendencias" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <!-- Cabeçalho da Seção e Filtros -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-editorial-goldDark font-semibold block mb-2">Curadoria Editorial</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-editorial-ink">Crônicas, Passarelas &amp; Estilo</h2>
+            </div>
+
+            <!-- Botões de Filtro -->
+            <div id="category-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar artigos por categoria">
+                <button data-category="Todas" class="filter-btn active px-4 py-2.5 text-xs uppercase tracking-[0.15em] rounded-md border border-editorial-ink bg-editorial-ink text-editorial-bg transition-all cursor-pointer">
+                    Todas
+                </button>
+                <button data-category="Passarelas" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.15em] rounded-md border border-editorial-border bg-transparent text-editorial-ink hover:border-editorial-ink transition-all cursor-pointer">
+                    Passarelas
+                </button>
+                <button data-category="Street Style" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.15em] rounded-md border border-editorial-border bg-transparent text-editorial-ink hover:border-editorial-ink transition-all cursor-pointer">
+                    Street Style
+                </button>
+                <button data-category="Sustentabilidade" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.15em] rounded-md border border-editorial-border bg-transparent text-editorial-ink hover:border-editorial-ink transition-all cursor-pointer">
+                    Sustentabilidade
+                </button>
+                <button data-category="Guia de Estilo" class="filter-btn px-4 py-2.5 text-xs uppercase tracking-[0.15em] rounded-md border border-editorial-border bg-transparent text-editorial-ink hover:border-editorial-ink transition-all cursor-pointer">
+                    Guia de Estilo
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid Dinâmico de Artigos -->
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+            <!-- Os cards são renderizados via JavaScript para filtragem instantânea -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SEÇÃO LOOKBOOK INTERATIVO                                          -->
+    <!-- ===================================================================== -->
+    <section id="lookbook" class="py-16 sm:py-24 bg-editorial-surface border-y border-editorial-border px-4 sm:px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-xs uppercase tracking-[0.25em] text-editorial-goldDark font-semibold block mb-2">Estúdio de Styling</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-editorial-ink mb-4">Lookbook Interativo</h2>
+                <p class="text-sm sm:text-base text-editorial-muted font-light">
+                    Selecione uma silhueta abaixo para explorar a composição das peças, paleta cromática e dicas exclusivas dos nossos editores de moda.
+                </p>
+            </div>
+
+            <!-- Seletor de Looks (Abas) -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="lookbook-tabs">
+                <!-- Gerado dinamicamente via JS -->
+            </div>
+
+            <!-- Palco Principal do Lookbook -->
+            <div class="bg-editorial-bg rounded-xl border border-editorial-border shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Imagem do Look com Hotspots Interativos -->
+                    <div class="lg:col-span-6 relative bg-[#EAE5DC] min-h-[420px] sm:min-h-[540px] overflow-hidden group">
+                        <img id="look-image" src="" alt="Look Editorial" class="w-full h-full object-cover object-center transition-opacity duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Hotspots clicáveis sobre a foto -->
+                        <div id="look-hotspots" class="absolute inset-0"></div>
+
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white text-xs">
+                            <span id="look-badge" class="uppercase tracking-[0.2em] bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-md">Look 01</span>
+                            <span class="bg-white/90 text-editorial-ink px-3 py-1.5 rounded-md font-medium">Toque nos pontos dourados para inspecionar</span>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes, Peças e Dicas de Styling -->
+                    <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-editorial-border pb-4 mb-6">
+                                <div>
+                                    <span id="look-season" class="text-[11px] uppercase tracking-[0.2em] text-editorial-goldDark font-semibold">Cápsula Essencial</span>
+                                    <h3 id="look-title" class="font-serif text-2xl sm:text-3xl text-editorial-ink mt-1">Título do Look</h3>
+                                </div>
+                                <!-- Paleta de cores do look -->
+                                <div id="look-palette" class="flex items-center space-x-2" title="Paleta cromática do look"></div>
+                            </div>
+
+                            <p id="look-description" class="text-sm sm:text-base text-editorial-muted leading-relaxed mb-8">
+                                Descrição do look.
+                            </p>
+
+                            <!-- Lista de Peças da Composição -->
+                            <h4 class="text-xs uppercase tracking-[0.2em] font-semibold text-editorial-ink mb-4">Composição &amp; Peças-Chave</h4>
+                            <div id="look-pieces" class="space-y-3 mb-8">
+                                <!-- Peças injetadas via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Box Dica do Stylist -->
+                        <div class="bg-editorial-surface border-l-2 border-editorial-gold p-5 rounded-r-lg">
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-editorial-goldDark font-semibold block mb-1">Nota do Stylist</span>
+                            <p id="look-styling-tip" class="font-serif italic text-base sm:text-lg text-editorial-ink">
+                                Dica de styling.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DESTAQUE SUSTENTABILIDADE (MANIFESTO TÊXTIL)                         -->
+    <!-- ===================================================================== -->
+    <section id="sustentabilidade" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-editorial-ink text-editorial-bg rounded-xl p-8 sm:p-12 lg:p-16">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="text-xs uppercase tracking-[0.25em] text-editorial-gold font-semibold">Futuro Consciente</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                    Moda Regenerativa: O Novo Padrão da Alta Costura
+                </h2>
+                <p class="text-sm sm:text-base text-editorial-bg/80 font-light leading-relaxed">
+                    De sedas orgânicas produzidas no interior do Paraná ao tingimento botânico com cascas de árvores nativas, mapeamos os ateliês que transformam responsabilidade ambiental em desejo estético.
+                </p>
+                <div class="pt-2">
+                    <button onclick="openArticleModal(2)" class="px-6 py-3.5 bg-editorial-gold text-editorial-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-editorial-bg transition-colors rounded-md cursor-pointer">
+                        Ler Reportagem Completa
+                    </button>
+                </div>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div class="border border-white/15 p-6 rounded-lg bg-white/5">
+                    <span class="font-serif text-3xl sm:text-4xl text-editorial-gold block mb-2">100%</span>
+                    <span class="text-xs uppercase tracking-wider text-white/80">Fibras Naturais &amp; Rastreáveis</span>
+                </div>
+                <div class="border border-white/15 p-6 rounded-lg bg-white/5">
+                    <span class="font-serif text-3xl sm:text-4xl text-editorial-gold block mb-2">-68%</span>
+                    <span class="text-xs uppercase tracking-wider text-white/80">Consumo Hídrico em Tingimento</span>
+                </div>
+                <div class="border border-white/15 p-6 rounded-lg bg-white/5 col-span-2">
+                    <span class="font-serif italic text-lg text-white block mb-1">“Slow Couture”</span>
+                    <span class="text-xs text-white/70">Peças numeradas confeccionadas sob demanda para eliminar excedentes têxteis.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. FORMULÁRIO DE ASSINATURA DE NEWSLETTER                             -->
+    <!-- ===================================================================== -->
+    <section id="newsletter" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 border-t border-editorial-border bg-editorial-surface/50">
+        <div class="max-w-3xl mx-auto text-center space-y-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-editorial-goldDark font-semibold">Carta Semanal</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-editorial-ink">
+                Receba a Curadoria Atelier Vogue
+            </h2>
+            <p class="text-sm sm:text-base text-editorial-muted font-light max-w-xl mx-auto">
+                Todas as sextas-feiras, uma edição condensada com análises de passarelas, achados vintage, exposições de arte e convites para eventos fechados.
+            </p>
+
+            <form id="newsletter-form" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto" novalidate>
+                <label for="newsletter-email" class="sr-only">Seu melhor e-mail</label>
+                <input 
+                    type="email" 
+                    id="newsletter-email" 
+                    required
+                    placeholder="Seu melhor e-mail (ex: clara@atelier.com.br)" 
+                    class="flex-1 px-5 py-4 bg-editorial-bg border border-editorial-border rounded-md text-sm text-editorial-ink placeholder:text-editorial-muted/70 focus:outline-none focus:border-editorial-ink transition-colors"
+                >
+                <button 
+                    type="submit" 
+                    class="px-8 py-4 bg-editorial-ink text-editorial-bg text-xs uppercase tracking-[0.2em] font-medium hover:bg-editorial-goldDark transition-colors rounded-md cursor-pointer whitespace-nowrap"
+                >
+                    Inscrever-se
+                </button>
+            </form>
+
+            <!-- Feedback Visual Dinâmico -->
+            <div id="newsletter-feedback" class="hidden mt-4 p-4 rounded-lg text-sm font-medium transition-all" role="status" aria-live="polite"></div>
+
+            <p class="text-[11px] text-editorial-muted pt-2">
+                Ao assinar, você concorda com nossa Política de Privacidade. Cancele com um clique quando desejar.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ EDITORIAL COMPLETO                                             -->
+    <!-- ===================================================================== -->
+    <footer class="bg-editorial-ink text-editorial-bg pt-16 pb-12 px-4 sm:px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+                
+                <!-- Marca e Descrição -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="#" class="font-serif text-2xl sm:text-3xl tracking-[0.18em] font-semibold uppercase block">
+                        ATELIER <span class="italic font-normal text-editorial-gold">VOGUE</span>
+                    </a>
+                    <p class="text-sm text-white/70 font-light max-w-sm leading-relaxed">
+                        Publicação independente dedicada à moda autoral, arquitetura do vestir, crítica cultural e sustentabilidade no universo da alta costura.
+                    </p>
+                    <!-- Redes Sociais -->
+                    <div class="flex items-center space-x-4 pt-2">
+                        <a href="#newsletter" aria-label="Instagram" class="p-2.5 border border-white/20 rounded-full hover:border-editorial-gold hover:text-editorial-gold transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#newsletter" aria-label="Pinterest" class="p-2.5 border border-white/20 rounded-full hover:border-editorial-gold hover:text-editorial-gold transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="#newsletter" aria-label="YouTube" class="p-2.5 border border-white/20 rounded-full hover:border-editorial-gold hover:text-editorial-gold transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colunas de Navegação -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-editorial-gold font-semibold">Editorias</h4>
+                    <ul class="space-y-2.5 text-sm text-white/70">
+                        <li><a href="#tendencias" class="hover:text-white transition-colors">Passarelas</a></li>
+                        <li><a href="#tendencias" class="hover:text-white transition-colors">Street Style</a></li>
+                        <li><a href="#sustentabilidade" class="hover:text-white transition-colors">Sustentabilidade</a></li>
+                        <li><a href="#lookbook" class="hover:text-white transition-colors">Lookbook 2026</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-editorial-gold font-semibold">Revista</h4>
+                    <ul class="space-y-2.5 text-sm text-white/70">
+                        <li><a href="#editorial" class="hover:text-white transition-colors">Expediente</a></li>
+                        <li><a href="#newsletter" class="hover:text-white transition-colors">Assinaturas</a></li>
+                        <li><a href="#newsletter" class="hover:text-white transition-colors">Anuncie Conosco</a></li>
+                        <li><a href="#newsletter" class="hover:text-white transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-editorial-gold font-semibold">Redação</h4>
+                    <p class="text-sm text-white/70 leading-relaxed">
+                        Alameda Gabriel Monteiro da Silva, 1420<br>
+                        Jardim Paulistano — São Paulo, SP<br>
+                        redacao@ateliervogue.com.br
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-white/50 gap-4">
+                <p>© 2026 ATELIER VOGUE Brasil. Todos os direitos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#newsletter" class="hover:text-white transition-colors">Privacidade</a>
+                    <a href="#newsletter" class="hover:text-white transition-colors">Termos de Uso</a>
+                    <a href="#newsletter" class="hover:text-white transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL INTERATIVO DE LEITURA DE ARTIGO COMPLETO                        -->
+    <!-- ===================================================================== -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-editorial-bg border border-editorial-border rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-fade-up">
+            
+            <!-- Barra Superior Fixa do Modal -->
+            <div class="sticky top-0 z-10 bg-editorial-bg/95 backdrop-blur-md px-6 py-4 border-b border-editorial-border flex items-center justify-between">
+                <span id="modal-category" class="text-xs uppercase tracking-[0.2em] text-editorial-goldDark font-semibold">Categoria</span>
+                <div class="flex items-center space-x-2">
+                    <button id="copy-article-link" onclick="copyShareLink()" class="px-3 py-1.5 text-xs uppercase tracking-wider border border-editorial-border rounded-md hover:border-editorial-ink transition-colors cursor-pointer">
+                        Compartilhar
+                    </button>
+                    <button onclick="closeArticleModal()" aria-label="Fechar artigo" class="p-2 text-editorial-ink hover:text-editorial-gold transition-colors rounded-lg cursor-pointer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteúdo do Artigo -->
+            <article class="p-6 sm:p-10 space-y-6">
+                <h2 id="modal-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-editorial-ink leading-tight">
+                    Título do Artigo
+                </h2>
+
+                <div class="flex flex-wrap items-center gap-4 text-xs text-editorial-muted border-y border-editorial-border py-3">
+                    <span>Por <strong id="modal-author" class="text-editorial-ink font-medium">Autor</strong></span>
+                    <span>•</span>
+                    <span id="modal-date">Data</span>
+                    <span>•</span>
+                    <span id="modal-readtime">5 min de leitura</span>
+                </div>
+
+                <div class="rounded-lg overflow-hidden aspect-[16/9] bg-editorial-surface">
+                    <img id="modal-image" src="" alt="Imagem do artigo" class="w-full h-full object-cover">
+                </div>
+
+                <p id="modal-lead" class="font-serif italic text-xl text-editorial-ink leading-relaxed">
+                    Resumo introdutório em destaque.
+                </p>
+
+                <div id="modal-body" class="space-y-4 text-base text-editorial-ink/90 leading-relaxed font-light">
+                    <!-- Parágrafos do artigo inseridos via JS -->
+                </div>
+
+                <!-- Rodapé do Modal -->
+                <div class="pt-8 border-t border-editorial-border flex justify-between items-center">
+                    <button onclick="closeArticleModal()" class="px-6 py-3 bg-editorial-ink text-editorial-bg text-xs uppercase tracking-[0.2em] rounded-md hover:bg-editorial-goldDark transition-colors cursor-pointer">
+                        Voltar à Revista
+                    </button>
+                    <span id="share-feedback" class="text-xs text-editorial-goldDark font-medium hidden">Link copiado para a área de transferência!</span>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT INTERATIVA                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. BANCO DE DADOS EDITORIAL (ARTIGOS E CRÔNICAS)
+        // ---------------------------------------------------------------------
+        const articlesData = [
+            {
+                id: 0,
+                category: "Passarelas",
+                title: "A Nova Arquitetura do Luxo Silencioso",
+                subtitle: "Como a alfaiataria escultural e os tecidos crus redefinem o guarda-roupa contemporâneo.",
+                author: "Helena Vasconcelos",
+                date: "08 Dez 2026",
+                readTime: "6 min",
+                image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80",
+                content: [
+                    "Nas últimas temporadas entre Paris, Milão e São Paulo, observamos uma mudança silenciosa, porém definitiva: a substituição dos logotipos ostensivos pela excelência construtiva. O verdadeiro status agora reside na precisão de uma costura invisível e no caimento fluido da lã fria.",
+                    "Estilistas independentes estão resgatando técnicas tradicionais de moulage — modelagem feita diretamente sobre o manequim — para criar casacos estruturados que abraçam o corpo sem aprisioná-lo. Tons de aveia, pedra-sabão, carvão e dourado fosco dominam a cartela cromática.",
+                    "Mais do que uma tendência passageira, o luxo silencioso representa uma resposta cultural ao excesso de informação visual: vestir-se torna-se um exercício de edição rigorosa e longevidade."
+                ]
+            },
+            {
+                id: 1,
+                category: "Street Style",
+                title: "O Novo Código Urbano: Sobreposições em Tons Terrosos",
+                subtitle: "Das galerias de arte em Pinheiros às ruas do Marais, o minimalismo ganha textura.",
+                author: "Rafael Montalvão",
+                date: "05 Dez 2026",
+                readTime: "4 min",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+                content: [
+                    "O street style desta temporada abandonou o maximalismo esportivo em favor de uma elegância despretensiosa. Trench coats alongados combinados com calças de alfaiataria ampla e mocassins de couro escovado formam o uniforme criativo das metrópoles.",
+                    "O segredo está no contraste de texturas dentro de uma mesma família de cores: linho pesado sobre malha de cashmere fina, ou couro acamurçado combinado com algodão egípcio.",
+                    "Acessórios esculturais em metal dourado fosco e bolsas estruturadas sem ferragens aparentes completam a narrativa visual."
+                ]
+            },
+            {
+                id: 2,
+                category: "Sustentabilidade",
+                title: "Seda Brasileira e Tingimento Botânico na Alta Costura",
+                subtitle: "Como cooperativas artesanais estão abastecendo as principais maisons europeias.",
+                author: "Clara Albuquerque",
+                date: "02 Dez 2026",
+                readTime: "7 min",
+                image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80",
+                content: [
+                    "O Brasil consolidou-se como referência global na produção de seda sustentável e fibras celulósicas de baixo impacto. No Vale do Ivai, produtores familiares cultivam amoreiras sem agrotóxicos, gerando fios de brilho incomparável.",
+                    "Paralelamente, laboratórios de design têxtil resgatam pigmentos extraídos de cascas de cebola, folhas de eucalipto e urucum, criando nuances irreproduzíveis sinteticamente e reduzindo em quase 70% o consumo de água no beneficiamento.",
+                    "Cada peça carrega um passaporte digital que permite ao cliente conhecer a origem exata da fibra e o artesão responsável por sua tecelagem."
+                ]
+            },
+            {
+                id: 3,
+                category: "Guia de Estilo",
+                title: "A Arte da Camisa Branca: 5 Cortes Essenciais",
+                subtitle: "Do popeline estruturado à seda fluida, um guia definitivo para investir com inteligência.",
+                author: "Helena Vasconcelos",
+                date: "29 Nov 2026",
+                readTime: "5 min",
+                image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=900&q=80",
+                content: [
+                    "Nenhuma peça é tão democrática e, ao mesmo tempo, tão reveladora de qualidade quanto a camisa branca. Um colarinho bem entretelado e botões de madrepérola transformam imediatamente a postura de quem a veste.",
+                    "Para o dia a dia, aposte em modelagens levemente oversized em tricoline de algodão de fibra longa, ideais para usar com as mangas dobradas e calças de cintura alta.",
+                    "Para a noite, versões em crepe de seda com punhos alongados substituem o blazer tradicional com leveza e magnetismo."
+                ]
+            },
+            {
+                id: 4,
+                category: "Passarelas",
+                title: "Escultura em Movimento: O Retorno do Drapeado Clássico",
+                subtitle: "Referências greco-romanas ganham leitura arquitetônica nos vestidos de gala.",
+                author: "Laurent Moreau",
+                date: "24 Nov 2026",
+                readTime: "5 min",
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80",
+                content: [
+                    "Inspirados pelas obras de Madame Grès e Azzedine Alaïa, os ateliês de alta costura resgataram o drapeado manual em jérsei de seda e organza.",
+                    "Em vez de estruturas rígidas internas, os vestidos sustentam-se pelo próprio equilíbrio geométrico das dobras, acompanhando cada passo com fluidez cinematográfica.",
+                    "A paleta privilegia o marfim antigo, o champanhe e o preto absoluto, permitindo que a luz desenhe volumes sobre o tecido."
+                ]
+            },
+            {
+                id: 5,
+                category: "Guia de Estilo",
+                title: "Joalheria Orgânica: O Dourado Fosco Como Ponto de Luz",
+                subtitle: "Peças esculturais inspiradas na natureza substituem o brilho tradicional.",
+                author: "Clara Albuquerque",
+                date: "19 Nov 2026",
+                readTime: "4 min",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80",
+                content: [
+                    "Na joalheria contemporânea, o acabamento acetinado e as formas assimétricas superam a simetria lapidada. Braceletes largos usados sobre punhos de tricô e brincos orgânicos iluminam o rosto sem pesar.",
+                    "O ouro reciclado certificado ganha protagonismo em designs que dialogam com a escultura modernista brasileira.",
+                    "Dica de ouro: escolha apenas um ponto focal — um colar rígido ou um par de argolas arquitetônicas — para manter a harmonia minimalista."
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 2. DADOS DO LOOKBOOK INTERATIVO
+        // ---------------------------------------------------------------------
+        const lookbookData = [
+            {
+                id: 0,
+                tabName: "Look 01 • Alfaiataria Areia",
+                badge: "Look 01 / 03",
+                season: "Outono / Inverno 2026",
+                title: "Monocromia Escultural em Linho & Lã",
+                description: "Uma proposta de alfaiataria relaxada que equilibra proporções amplas com cintura marcada, criando uma silhueta alongada e atemporal.",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+                palette: ["#EAE3D5", "#C5B49A", "#111111"],
+                pieces: [
+                    { name: "Blazer Estruturado Duplo", detail: "Lã fria italiana com ombreiras suaves • R$ 3.490" },
+                    { name: "Calça Pantalona Pregas", detail: "Linho puro lavado em tom aveia • R$ 1.890" },
+                    { name: "Cinto Minimalista Fivela Ouro", detail: "Couro liso curtimento vegetal • R$ 890" }
+                ],
+                tip: "Dobre levemente os punhos do blazer para revelar a pele ou o relógio, trazendo leveza imediata à alfaiataria estruturada.",
+                hotspots: [
+                    { x: "48%", y: "35%", label: "Blazer Lã Fria" },
+                    { x: "52%", y: "68%", label: "Pantalona Linho" }
+                ]
+            },
+            {
+                id: 1,
+                tabName: "Look 02 • Noir Minimalista",
+                badge: "Look 02 / 03",
+                season: "Noite & Galeria",
+                title: "Contraste de Texturas em Preto Profundo",
+                description: "O pretinho nada básico ganha sofisticação arquitetônica através da sobreposição de seda opaca, couro macio e metais dourados foscos.",
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85",
+                palette: ["#111111", "#3A3835", "#B89B72"],
+                pieces: [
+                    { name: "Vestido Midi Drapeado", detail: "Crepe de seda pesada com decote assimétrico • R$ 4.200" },
+                    { name: "Manteau Alongado Noir", detail: "Cashmere misto com corte reto • R$ 5.100" },
+                    { name: "Scarpin Bico Fino", detail: "Couro pelica com salto arquitetônico 6cm • R$ 1.650" }
+                ],
+                tip: "Em looks totalmente pretos, misture pelo menos três texturas distintas (seda, lã e couro) para criar profundidade visual.",
+                hotspots: [
+                    { x: "50%", y: "30%", label: "Manteau Cashmere" },
+                    { x: "46%", y: "62%", label: "Vestido Seda" }
+                ]
+            },
+            {
+                id: 2,
+                tabName: "Look 03 • Resort Urbano",
+                badge: "Look 03 / 03",
+                season: "Meia-Estação",
+                title: "Fluidez Natural & Ouro Acetinado",
+                description: "Pensado para dias luminosos, este conjunto combina tecidos respiráveis em tons de marfim com acessórios esculturais feitos à mão.",
+                image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+                palette: ["#FAF8F5", "#D8CCB8", "#967B53"],
+                pieces: [
+                    { name: "Camisa Oversized Tricoline", detail: "Algodão egípcio 120 fios • R$ 1.290" },
+                    { name: "Saia Coluna Reta", detail: "Seda rústica nacional off-white • R$ 2.150" },
+                    { name: "Bracelete Escultural", detail: "Latão banhado a ouro 18k fosco • R$ 740" }
+                ],
+                tip: "Use a camisa parcialmente por dentro da saia apenas na parte frontal para definir a cintura sem perder o movimento fluido.",
+                hotspots: [
+                    { x: "50%", y: "38%", label: "Camisa Algodão Egípcio" },
+                    { x: "50%", y: "72%", label: "Saia Coluna Seda" }
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 3. RENDERIZAÇÃO DO GRID DE ARTIGOS & FILTRAGEM
+        // ---------------------------------------------------------------------
+        const articlesGrid = document.getElementById('articles-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderArticles(category = 'Todas') {
+            const filtered = category === 'Todas' 
+                ? articlesData 
+                : articlesData.filter(article => article.category === category);
+
+            articlesGrid.innerHTML = filtered.map(article => `
+                <article class="group bg-editorial-bg border border-editorial-border rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:border-editorial-gold/60">
+                    <div>
+                        <!-- Imagem do Card -->
+                        <div class="relative aspect-[4/3] overflow-hidden bg-editorial-surface">
+                            <img 
+                                src="${article.image}" 
+                                alt="${article.title}" 
+                                loading="lazy"
+                                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                                onerror="this.src='https://placehold.co/800x600/EAE3D5/111111?text=ATELIER+VOGUE'"
+                            >
+                            <span class="absolute top-4 left-4 bg-editorial-bg/95 backdrop-blur-sm text-editorial-ink px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold rounded-md border border-editorial-border">
+                                ${article.category}
+                            </span>
+                        </div>
+
+                        <!-- Corpo Textual do Card -->
+                        <div class="p-6 sm:p-7 space-y-3">
+                            <div class="flex items-center text-[11px] uppercase tracking-wider text-editorial-muted space-x-2">
+                                <span>${article.date}</span>
+                                <span>•</span>
+                                <span>${article.readTime}</span>
+                            </div>
+
+                            <h3 class="font-serif text-xl sm:text-2xl text-editorial-ink leading-snug group-hover:text-editorial-goldDark transition-colors">
+                                ${article.title}
+                            </h3>
+
+                            <p class="text-sm text-editorial-muted font-light leading-relaxed line-clamp-3">
+                                ${article.subtitle}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé do Card -->
+                    <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-editorial-border/60 flex items-center justify-between">
+                        <span class="text-xs text-editorial-muted">Por <strong class="font-medium text-editorial-ink">${article.author}</strong></span>
+                        <button 
+                            onclick="openArticleModal(${article.id})" 
+                            class="inline-flex items-center space-x-1.5 text-xs uppercase tracking-[0.18em] font-semibold text-editorial-ink hover:text-editorial-goldDark transition-colors cursor-pointer py-1"
+                        >
+                            <span>Ler Artigo</span>
+                            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Eventos dos botões de categoria
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-editorial-ink', 'text-editorial-bg', 'border-editorial-ink');
+                    b.classList.add('bg-transparent', 'text-editorial-ink', 'border-editorial-border');
+                });
+                btn.classList.add('active', 'bg-editorial-ink', 'text-editorial-bg', 'border-editorial-ink');
+                btn.classList.remove('bg-transparent', 'border-editorial-border');
+
+                renderArticles(btn.dataset.category);
+            });
+        });
+
+        // ---------------------------------------------------------------------
+        // 4. MODAL INTERATIVO DE ARTIGO
+        // ---------------------------------------------------------------------
+        const modal = document.getElementById('article-modal');
+
+        function openArticleModal(articleId) {
+            const article = articlesData.find(a => a.id === articleId) || articlesData[0];
+            
+            document.getElementById('modal-category').textContent = article.category;
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-author').textContent = article.author;
+            document.getElementById('modal-date').textContent = article.date;
+            document.getElementById('modal-readtime').textContent = `${article.readTime} de leitura`;
+            document.getElementById('modal-image').src = article.image;
+            document.getElementById('modal-lead').textContent = article.subtitle;
+            
+            const bodyContainer = document.getElementById('modal-body');
+            bodyContainer.innerHTML = article.content.map(p => `<p>${p}</p>`).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            document.getElementById('share-feedback').classList.add('hidden');
+        }
+
+        // Fechar modal ao clicar fora ou pressionar ESC
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeArticleModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeArticleModal();
+            }
+        });
+
+        // Compartilhar artigo (cópia compatível com iframe)
+        function copyShareLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const feedback = document.getElementById('share-feedback');
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 3000);
+            } catch (err) {
+                console.error('Erro ao copiar link', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. LOOKBOOK INTERATIVO
+        // ---------------------------------------------------------------------
+        let currentLookIndex = 0;
+
+        function renderLookbookTabs() {
+            const tabsContainer = document.getElementById('lookbook-tabs');
+            tabsContainer.innerHTML = lookbookData.map((look, index) => `
+                <button 
+                    onclick="selectLook(${index})" 
+                    class="px-5 py-3 text-xs uppercase tracking-[0.16em] rounded-md border transition-all cursor-pointer ${
+                        index === currentLookIndex 
+                        ? 'bg-editorial-ink text-editorial-bg border-editorial-ink shadow-sm' 
+                        : 'bg-editorial-bg text-editorial-ink border-editorial-border hover:border-editorial-ink'
+                    }"
+                >
+                    ${look.tabName}
+                </button>
+            `).join('');
+        }
+
+        function selectLook(index) {
+            currentLookIndex = index;
+            const look = lookbookData[index];
+            renderLookbookTabs();
+
+            document.getElementById('look-image').src = look.image;
+            document.getElementById('look-badge').textContent = look.badge;
+            document.getElementById('look-season').textContent = look.season;
+            document.getElementById('look-title').textContent = look.title;
+            document.getElementById('look-description').textContent = look.description;
+            document.getElementById('look-styling-tip').textContent = `“${look.tip}”`;
+
+            // Renderiza bolinhas de paleta cromática
+            document.getElementById('look-palette').innerHTML = look.palette.map(hex => `
+                <span class="w-5 h-5 rounded-full border border-editorial-border shadow-inner" style="background-color: ${hex};" title="Cor ${hex}"></span>
+            `).join('');
+
+            // Renderiza peças-chave
+            document.getElementById('look-pieces').innerHTML = look.pieces.map((piece, idx) => `
+                <div class="flex items-start justify-between p-3.5 rounded-lg bg-editorial-surface/70 border border-editorial-border/70">
+                    <div>
+                        <span class="text-xs font-semibold text-editorial-ink block">0${idx + 1}. ${piece.name}</span>
+                        <span class="text-xs text-editorial-muted">${piece.detail}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Renderiza hotspots interativos sobre a foto
+            document.getElementById('look-hotspots').innerHTML = look.hotspots.map(spot => `
+                <div style="top: ${spot.y}; left: ${spot.x};" class="absolute -translate-x-1/2 -translate-y-1/2 group/spot">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-editorial-gold text-white shadow-lg cursor-pointer ring-4 ring-white/40 transition-transform hover:scale-125">
+                        <span class="h-2 w-2 rounded-full bg-white"></span>
+                    </span>
+                    <span class="mt-2 block whitespace-nowrap rounded-md bg-editorial-ink/95 px-3 py-1.5 text-[11px] uppercase tracking-wider text-white shadow-md opacity-95">
+                        ${spot.label}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. FORMULÁRIO DE NEWSLETTER COM FEEDBACK VISUAL
+        // ---------------------------------------------------------------------
+        const newsletterForm = document.getElementById('newsletter-form');
+        const newsletterInput = document.getElementById('newsletter-email');
+        const newsletterFeedback = document.getElementById('newsletter-feedback');
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            newsletterFeedback.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-emerald-900', 'text-editorial-bg');
+
+            if (!emailRegex.test(email)) {
+                newsletterFeedback.textContent = 'Por favor, insira um endereço de e-mail válido para receber nossa edição.';
+                newsletterFeedback.classList.add('bg-red-100', 'text-red-800');
+                newsletterInput.focus();
+                return;
+            }
+
+            newsletterFeedback.textContent = `Bem-vindo(a) ao clube ATELIER VOGUE! Enviamos a edição de boas-vindas para ${email}.`;
+            newsletterFeedback.classList.add('bg-emerald-900', 'text-editorial-bg');
+            newsletterInput.value = '';
+        });
+
+        // ---------------------------------------------------------------------
+        // 7. MENU MOBILE & INICIALIZAÇÃO
+        // ---------------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicializa componentes ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderArticles('Todas');
+            selectLook(0);
+        });
+    </script>
+</body>
+</html>
